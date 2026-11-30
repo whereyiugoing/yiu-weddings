@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
 :root{
   --bg:#0d1130; --bg2:#161b45; --ink:#f4efe2; --muted:#b4b8d8; --red:#e8402f; --gold:#f2c14e; --line:rgba(244,239,226,.18);
@@ -31,34 +32,40 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
  background-size:420px 420px;opacity:.55;will-change:transform}
 main{position:relative;z-index:1}
 /* hero */
-.hero{height:320vh}
+.sky i{position:absolute;border-radius:50%;background:var(--ink);opacity:.2;animation:tw 3.4s ease-in-out infinite}
+.sky i.g{background:var(--gold)}
+@keyframes tw{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:1;transform:scale(1.4)}}
+.hero{height:230vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;text-align:center;padding:0 5vw}
-.stage>*{grid-area:1/1}
-.invited{font-family:var(--display);font-weight:900;line-height:.82;font-size:clamp(5rem,26vw,22rem);margin:0;letter-spacing:-.01em;text-transform:uppercase;will-change:transform,opacity}
-.invited span{display:block}
-.invited span:nth-child(2){color:var(--red)}
-.reveal{opacity:0;will-change:transform,opacity}
-.reveal .to{font-family:var(--body);font-size:clamp(1.1rem,3vw,1.6rem);color:var(--muted);margin:0 0 .5rem}
-.reveal h1{font-family:var(--display);font-weight:900;line-height:.88;font-size:clamp(3.2rem,14vw,10rem);margin:0;text-transform:uppercase}
-.reveal h1 em{font-style:normal;color:var(--gold)}
-.xi{font-family:var(--display);font-size:clamp(5rem,18vw,11rem);color:var(--red);line-height:1;margin:0 0 .3rem;display:inline-block}
-.cue{position:absolute;bottom:max(1.5rem,env(safe-area-inset-bottom,0px));left:0;right:0;color:var(--muted);font-size:.95rem;transition:opacity .3s}
-.cue::after{content:"";display:block;width:1px;height:34px;margin:.5rem auto 0;background:var(--muted);animation:drip 1.8s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (prefers-reduced-motion:reduce){
- .hero{height:auto}.stage{position:static;height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:3rem;padding-block:4rem}
- .reveal{opacity:1!important;transform:none!important}.invited{transform:none!important;opacity:1!important}.cue::after{animation:none}html{scroll-behavior:auto}}
+.zoomwrap{transform:scale(.02);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.opened .zoomwrap{transform:none}
+.invited{font-family:var(--display);font-weight:900;line-height:.82;font-size:clamp(5rem,26vw,22rem);margin:0;text-transform:uppercase;will-change:transform,opacity}
+.invited span{display:block}.invited span:nth-child(2){color:var(--red)}
+html.locked{overflow:hidden}
+.pg{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:0 6vw}
+.what{font-family:var(--display);font-weight:900;text-transform:uppercase;white-space:pre-line;color:var(--gold);font-size:clamp(5rem,28vw,20rem);line-height:.85;margin:0;min-height:1.7em}
+.cur{display:inline-block;width:.06em;height:.75em;background:var(--gold);margin-left:.06em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.xi{font-family:var(--display);font-size:clamp(5rem,18vw,11rem);color:var(--red);line-height:1;margin:0 0 .3rem}
+.kick{color:var(--muted);font-size:clamp(1.1rem,3vw,1.6rem);margin:0 0 .5rem}
+.ttl{font-family:var(--display);font-weight:900;line-height:.9;font-size:clamp(3.2rem,14vw,10rem);margin:0;text-transform:uppercase}
+.ttl .g{color:var(--gold)}
+.jw{display:inline-block;opacity:0}
+.in .jw{animation:jump .95s cubic-bezier(.3,1.7,.5,1) forwards;animation-delay:calc(var(--i)*.16s)}
+@keyframes jump{0%{transform:translateY(60vh);opacity:0}15%{opacity:1}100%{transform:none;opacity:1}}
+small{font-size:.75em}
+.tab:focus-visible,.stop:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.zoomwrap{transform:none;transition:none}.hero{height:auto}.stage{position:static;min-height:100svh}.jw{opacity:1;animation:none!important}.sky i{animation:none;opacity:.5}.cur{animation:none}html{scroll-behavior:auto}}
 /* sections */
 section.s{max-width:1040px;margin:0 auto;padding:clamp(3rem,8vw,6rem) 6vw}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,4.2rem);line-height:.95;margin:0 0 1.2rem;text-transform:uppercase}
 .why p{max-width:62ch;margin:0 0 1.1rem}
-.why p.big{font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.4}
-.note{border-left:3px solid var(--gold);padding:.2rem 0 .2rem 1.1rem;margin:2rem 0;max-width:62ch}
-.note p{margin:.3rem 0}
+.why h2{margin-top:3.6rem}.why h2:first-child{margin-top:0}
+.why h2 b{color:var(--red)}.lead{font-size:clamp(1.2rem,3vw,1.5rem);line-height:1.4;color:var(--gold)}
+.tldr{border-left:3px solid var(--gold);padding-left:1.1rem;max-width:62ch;margin:1.6rem 0}
 .tabs{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
 .tab{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:.55rem 1.2rem;cursor:pointer;min-height:44px}
 .tab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
-.tab:focus-visible,.stop:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .story{display:grid;grid-template-columns:1.25fr 1fr;gap:1.6rem;align-items:start}
 @media (max-width:760px){.story{grid-template-columns:1fr}}
 .mapwrap{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:.6rem}
@@ -72,65 +79,68 @@ svg{display:block;width:100%;height:auto}
 .lbl{fill:var(--muted);font:italic 11px var(--body)}
 .stops{display:flex;flex-direction:column;gap:.5rem}
 .stop{font:inherit;text-align:left;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;cursor:pointer;min-height:44px}
-.stop b{display:block}
-.stop span{color:var(--muted);font-size:.93rem}
+.stop b{display:block}.stop span{color:var(--muted);font-size:.93rem}
 .stop[aria-pressed="true"]{border-color:var(--gold);background:var(--bg2)}
 .small{font-size:.88rem;color:var(--muted);margin:.6rem .2rem 0}
-/* itinerary */
 .trips{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
 @media (max-width:760px){.trips{grid-template-columns:1fr}}
 .trip h3{font-family:var(--display);font-size:2rem;margin:0;text-transform:uppercase}
 .when{color:var(--gold);font-weight:600;margin:.1rem 0 1rem}
 .day{padding:.9rem 0;border-top:1px solid var(--line)}
-.day h4{margin:0 0 .2rem;font-size:1.05rem}
-.day p{margin:0;color:var(--muted)}
+.day h4{margin:0 0 .2rem;font-size:1.05rem}.day p{margin:0;color:var(--muted)}
 .tag{display:inline-block;font-size:.82rem;font-weight:600;color:var(--bg);background:var(--gold);border-radius:6px;padding:.05rem .5rem;margin-left:.4rem;vertical-align:1px}
-.ext{margin-top:1.2rem;color:var(--muted)}
+.ext{margin-top:1.2rem;color:var(--muted);font-style:italic}
 .cta{text-align:center;padding-bottom:7rem}
 .btn{display:inline-block;font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,6vw,2.8rem);text-transform:uppercase;text-decoration:none;color:#fff;background:var(--red);padding:.7rem 2.2rem;border-radius:999px;margin-top:1rem}
 .btn:hover{filter:brightness(1.1)}
-.cta p{color:var(--muted);max-width:52ch;margin:0 auto}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 6vw 3rem}
+#map{height:clamp(320px,52vh,440px);border-radius:12px;background:var(--bg2)}
+.leaflet-container{font-family:var(--body)}
+.mk{display:block;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:3px solid var(--ink);box-sizing:border-box}
+.mk.on{background:var(--red);border-color:var(--gold);transform:scale(1.25)}
+.leaflet-tooltip.tt{background:var(--bg2);color:var(--ink);border:1px solid var(--line);font:600 12px var(--body);box-shadow:none}
+.leaflet-tooltip-right.tt::before{border-right-color:var(--line)}
 </style>
 </head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"></div>
 <main>
-<header class="hero" id="hero">
- <div class="stage" id="stage">
-  <h1 class="invited" id="invited" style="font-size:inherit"><span>You are</span><span>invited</span></h1>
-  <div class="reveal" id="reveal">
-   <p class="xi" aria-hidden="true">囍</p>
-   <p class="to">to</p>
-   <h2 style="font-family:var(--display);font-weight:900;line-height:.88;font-size:clamp(3.2rem,14vw,10rem);margin:0">Yiu’s <em style="font-style:normal;color:var(--gold)">2</em> wedding ceremonies</h2>
-  </div>
-  <div class="cue" id="cue">scroll</div>
- </div>
-</header>
+<header class="hero" id="hero"><div class="stage"><div class="zoomwrap"><h1 class="invited" id="invited"><span>You are</span><span>invited</span></h1></div></div></header>
+<div class="pg" id="pg2"><p class="what" id="what"></p></div>
+<div class="pg" id="pg3"><div>
+ <p class="xi jw" style="--i:0" aria-hidden="true">囍</p><br>
+ <span class="kick jw" style="--i:1">to</span>
+ <h2 class="ttl"><span class="jw" style="--i:2">Yiu’s</span> <span class="jw g" style="--i:3">2</span> <span class="jw" style="--i:4">wedding</span> <span class="jw" style="--i:5">ceremonies</span></h2>
+</div></div>
 
 <section class="s why" id="why">
- <h2>How this happened</h2>
- <p class="big">It started as a joke. Then the more I thought about it, the more it became real.</p>
- <p>My friends have always been the constant in my life, and have helped me in more ways than one. So I’m throwing two weddings, one in Mongolia and one in Kyrgyzstan, to celebrate my love for you. There’s no spouse involved, just you, a campfire, and a very big sky.</p>
- <div class="note">
-  <p><b>Real talk on money.</b> I’m on a budget, so I can only cover some things: the first night’s dinner, some accommodation, and some meals. If I had the money I’d pay for everyone’s flights and cover it all.</p>
-  <p><b>No ang baos, please.</b> Your friendship is already a gift to me. And if you come, I’ll <i>[finish this sentence, Yiu!]</i></p>
- </div>
+ <h2>are you <b>actually</b> getting married?</h2>
+ <p class="lead">well, no. not exactly. But it’s about high time I do, dontcha think?</p>
+ <p>Instagram feeds are filled with people my age getting engaged and married, and for the longest of times I envisioned that if I had a wedding, it’ll be a fantastic get-together with my loved ones (you, my deerest fronds) and everyone will be havin’ a great time.</p>
+ <p>If people can celebrate the love between a couple, why can’t I celebrate the love I have with my friends?</p>
+ <p>My friends have always been the constant in my life, and have helped me in more ways than one. It’s about time I give back. So I’m throwing TWOOO weddings, one in Mongolia and one in Kyrgyzstan, to celebrate my immense love for yall. There’s no spouses involved (well, I guess I am marrying everyone that comes and we can all walk down the aisle together), just you (and us), a campfire, and a very big sky.</p>
+ <p class="tldr"><b>TLDR:</b> the more I thought about it, the more it came to be a reality (in my head, unless you come).</p>
+ <h2>What is covered?</h2>
+ <p>Sorry my pals, I’m broker than ever (i wish i was a broker and therefore had money) (not really) (and I will most probably still will be broke asf for the next 5 years at this rate), but I promise to cover some things like the first night’s dinner, some accomms &amp; meals.</p>
+ <p>This unfortunately means that you’ll have to pay for some accoms, activities, transport, also your own insurance!! (I am not responsible for anyone’s downfall except that of my own). If I had the money I’d cover everything and pay for everyone’s flights ahhahahaaa frfr</p>
+ <p>No ang baos, tolong. Your friendship is alr the best gift to me (#ha gay) <small>(sorry @ my wonderful actual gay friends ykwim)</small>, and your presence there will be like my wet dream come true.</p>
+ <h2>What to expect</h2>
+ <p>The vibes will be self-driving through remote-ish, yurts, rolling grassy hills, campfire, beers, starry night skies, horses, horsemeat...hopefully no diarrhea. <em>(Astro folks with your binos and telescopes pls bring, we will be forever grateful.)</em></p>
+ <p>Basically a good time because tbh we could all be in a room staring at a blank wall and I’m sure it’ll still be a bloody good time somehow.</p>
+ <p>umm but also ☝️🤓 don’t expect anything because weather might be fked or things might crop up, but I shell try to make everyone’s experience memorable (whether in a good or bad way we will see ah, type 2 fun or wtv as they say).</p>
 </section>
 
 <section class="s" id="maps">
  <h2>Where</h2>
  <div class="tabs" role="tablist" aria-label="Choose a ceremony">
-  <button class="tab" role="tab" id="t-mn" aria-selected="true" data-k="mn">Mongolia · June</button>
-  <button class="tab" role="tab" id="t-kg" aria-selected="false" data-k="kg">Kyrgyzstan · August</button>
+  <button class="tab" role="tab" aria-selected="true" data-k="mn">Mongolia · June</button>
+  <button class="tab" role="tab" aria-selected="false" data-k="kg">Kyrgyzstan · August</button>
  </div>
  <div class="story">
-  <div class="mapwrap">
-   <svg id="map" viewBox="0 0 400 270" role="img" aria-label="Simplified, not-to-scale map of the route"></svg>
-  </div>
+  <div class="mapwrap"><div id="map" role="img" aria-label="Map of the route"></div></div>
   <div class="stops" id="stops"></div>
  </div>
- <p class="small">Maps are simplified sketches, not to scale.</p>
+ <p class="small">Routes are approximate, drawn as straight lines between stops.</p>
 </section>
 
 <section class="s" id="plan">
@@ -138,92 +148,85 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 6vw 3rem}
  <div class="trips">
   <div class="trip">
    <h3>Ceremony 1: Mongolia</h3>
-   <p class="when">June 2027 · exact dates TBC · 3 days, 2 nights</p>
-   <div class="day"><h4>Day 1: Ulaanbaatar to camp <span class="tag">dinner on me</span></h4><p>Meet in UB, drive about 2 hours to a ger camp in the steppe. Settle in, then a big welcome dinner and the first campfire.</p></div>
-   <div class="day"><h4>Day 2: Steppe day</h4><p>Horses, walks, local food, beers, and a long evening round the fire under the stars.</p></div>
-   <div class="day"><h4>Day 3: Slow morning</h4><p>Breakfast, group photos, and a drive back to UB in the afternoon.</p></div>
-   <p class="ext">Location still being decided: a green valley camp or desert dunes. Extension possible for anyone who wants to stay on.</p>
+   <p class="when">June 2027 · exact dates TBC · 4 days, 3 nights</p>
+   <div class="day"><h4>Day 1: Ulaanbaatar <span class="tag">dinner on me</span></h4><p>Everyone arrives and settles in. Night 1 in UB, with a welcome dinner.</p></div>
+   <div class="day"><h4>Day 2: Collect the cars</h4><p>Pick up our cars and drive west to Elsen Tasarkhai, about 4 hours. Ger camp, dunes, first campfire. Night 2.</p></div>
+   <div class="day"><h4>Day 3: On to Orkhon Valley</h4><p>A few more hours of driving to the nice place: green valley, horses, beers and stars. Night 3.</p></div>
+   <div class="day"><h4>Day 4: The long way back</h4><p>Slow breakfast and group photos, then the drive back to UB.</p></div>
+   <p class="ext">Extension possible (and honestly recommended, can you imagine going all the way to Mongolia for just three days lol) for those who wants to stay on in Orkhon Valley or beyond - I’ll have a more proper entire week (or more) itinerary and share it with you guys later on to see if y’all wanna join</p>
   </div>
   <div class="trip">
    <h3>Ceremony 2: Kyrgyzstan</h3>
-   <p class="when">Early August 2027 · exact dates TBC · 3 days, 2 nights</p>
-   <div class="day"><h4>Day 1: Bishkek <span class="tag">dinner on me</span></h4><p>A small gathering with a long table and lots of food, then a short drive to Kochkor to acclimatize.</p></div>
-   <div class="day"><h4>Day 2: Kochkor to Song-Kul</h4><p>Drive up into the mountains to the lake. Yurt stay, local food, beers, campfire, and stars.</p></div>
-   <div class="day"><h4>Day 3: Sunrise at the lake</h4><p>Slow morning by the water, then the drive back to Bishkek.</p></div>
-   <p class="ext">Extension possible: more days at Song-Kul or around Issyk-Kul.</p>
+   <p class="when">Early August 2027 · exact dates TBC · 4 days, 3 nights</p>
+   <div class="day"><h4>Day 1: Bishkek <span class="tag">dinner on me</span></h4><p>A small gathering with a long table and lots of food. Night 1 in Bishkek.</p></div>
+   <div class="day"><h4>Day 2: Collect the cars</h4><p>Collect the cars and drive, with a stop at the canyons along the way. Night 2 somewhere on the road (Kochkor is a good bet, and helps us acclimatize).</p></div>
+   <div class="day"><h4>Day 3: Up to Song-Kul</h4><p>Drive up to the nice place: yurts, local food, beers, campfire and stars. Night 3.</p></div>
+   <div class="day"><h4>Day 4: Sunrise at the lake</h4><p>Slow morning by the water, then the drive back to Bishkek.</p></div>
+   <p class="ext">Song-Kul sits at about 3,000m! If you have a history of altitude sickness pls flag it hup. Extension possible again, more days at the lake or around Issyk-Kul etc..</p>
   </div>
  </div>
 </section>
 
 <section class="s cta" id="rsvp">
- <h2>Will you come?</h2>
- <p>One short form, takes a minute. Tell me which ceremony (or both) and when you’re landing, and I’ll sort the rest.</p>
- <a class="btn" id="rsvpBtn" href="https://tally.so/r/peOgjV" target="_blank" rel="noopener">RSVP</a>
+ <h2>Have I convinced you enough?</h2>
+ <a class="btn" href="https://tally.so/r/peOgjV" target="_blank" rel="noopener">RSVP</a>
 </section>
 <footer>With love, Yiu 囍</footer>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 (function(){
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hero=document.getElementById('hero'),inv=document.getElementById('invited'),rev=document.getElementById('reveal'),sky=document.getElementById('sky'),cue=document.getElementById('cue');
-  inv.style.fontSize='';
+  var root=document.documentElement,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+  var sky=document.getElementById('sky');
+  for(var n=0;n<70;n++){var st=document.createElement('i'),z=1+Math.random()*2;st.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-delay:-'+Math.random()*4+'s;animation-duration:'+(2.4+Math.random()*3)+'s';if(n%6===0)st.className='g';sky.appendChild(st)}
+  var hero=document.getElementById('hero'),inv=document.getElementById('invited'),opened=reduce;
+  if(reduce)root.classList.add('opened');else root.classList.add('locked');
+  function open(){if(opened)return;opened=true;root.classList.add('opened');setTimeout(function(){root.classList.remove('locked')},1200)}
+  ['pointerdown','wheel','touchmove','keydown'].forEach(function(ev){window.addEventListener(ev,function(e){if(ev==='pointerdown'&&e.target.closest&&e.target.closest('a,button'))return;open()},{passive:true})});
   function tick(){
-    if(reduce)return;
-    var max=hero.offsetHeight-window.innerHeight;
-    var p=clamp(window.scrollY/max,0,1);
-    var a=clamp(p/0.42,0,1);
-    inv.style.transform='scale('+(1+a*1.8)+') translateY('+(-a*18)+'vh)';
-    inv.style.opacity=String(1-clamp((p-0.18)/0.24,0,1));
-    var b=clamp((p-0.45)/0.3,0,1);
-    rev.style.opacity=String(b);
-    rev.style.transform='translateY('+((1-b)*30)+'vh) scale('+(0.9+b*0.1)+')';
-    sky.style.transform='translateY('+(-p*160)+'px)';
-    cue.style.opacity=String(1-clamp(p*8,0,1));
+    if(reduce||!opened)return;
+    var max=hero.offsetHeight-window.innerHeight,p=clamp(window.scrollY/max,0,1);
+    inv.style.transform='scale('+(1+p*1.8)+') translateY('+(-p*18)+'vh)';
+    inv.style.opacity=String(1-clamp((p-0.3)/0.6,0,1));
   }
-  window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
+  window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);
+  var what=document.getElementById('what'),pg3=document.getElementById('pg3'),TXT='To\nwhat?',typed=false;
+  function typeIt(){if(typed)return;typed=true;what.innerHTML='<span id="tx"></span><span class="cur"></span>';var tx=document.getElementById('tx'),i=0;(function step(){tx.textContent=TXT.slice(0,++i);if(i<TXT.length)setTimeout(step,190)})()}
+  if(reduce||!('IntersectionObserver' in window)){what.textContent=TXT;pg3.classList.add('in')}
+  else{
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){typeIt();o.disconnect()}})},{threshold:.6}).observe(document.getElementById('pg2'));
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){pg3.classList.add('in');o.disconnect()}})},{threshold:.6}).observe(pg3);
+  }
 
   var DATA={
-   mn:{land:'M20 200 C60 140 90 160 130 120 C170 80 230 70 290 90 C340 105 380 150 370 200 C360 245 200 255 120 245 C60 238 15 235 20 200Z',
-    lake:null,lakeLbl:null,
-    pts:[
-     {n:'Ulaanbaatar',x:210,y:130,d:'Everyone meets here. Fly in, grab a SIM, and we head out together.'},
-     {n:'Terelj',x:310,y:90,d:'Green valleys, granite rocks and horses, about 2 hours away. One option.'},
-     {n:'Mongol Els',x:110,y:170,d:'Sand dunes, camels and a mini-Gobi feel, about 4 hours away. The other option.'}],
-    route:'M210 130 Q270 90 310 90 M210 130 Q150 160 110 170'},
-   kg:{land:'M15 90 C50 40 120 30 190 50 C250 30 330 45 385 85 C395 150 360 220 290 245 C200 260 90 240 40 200 C10 170 5 120 15 90Z',
-    lake:'M290 70 C320 55 370 65 380 85 C370 105 320 112 292 98 C282 90 282 78 290 70Z',lakeLbl:[300,128,'Issyk-Kul'],
-    pts:[
-     {n:'Bishkek',x:70,y:70,d:'Day 1. Dinner at a restaurant or private room, a few tables and lots of food.'},
-     {n:'Kochkor',x:225,y:130,d:'About 3.5 hours from Bishkek, at roughly 1,800 m. A night here helps us adjust to the altitude.'},
-     {n:'Song-Kul',x:195,y:200,d:'A high mountain lake at about 3,000 m, with yurts, horses, campfires and stars.'}],
-    route:'M70 70 Q160 60 225 130 Q195 170 195 200'}
-  };
-  var cur='mn',map=document.getElementById('map'),stops=document.getElementById('stops');
-  function render(k,i){
-    var D=DATA[k],s='<path class="land" d="'+D.land+'"/>';
-    if(D.lake)s+='<path class="lake" d="'+D.lake+'"/><text class="lbl" x="'+D.lakeLbl[0]+'" y="'+D.lakeLbl[1]+'">'+D.lakeLbl[2]+'</text>';
-    s+='<path class="route" d="'+D.route+'"/>';
+   mn:{pts:[{n:'Ulaanbaatar',ll:[47.9184,106.9177],d:'Everyone meets here for night 1. Fly in, grab a SIM, and we collect the cars next morning.'},
+     {n:'Elsen Tasarkhai',ll:[47.28,104.0],d:'Sand dunes and camels, about 4 hours west of UB. Night 2.'},
+     {n:'Orkhon Valley',ll:[46.79,101.96],d:'Green valley with waterfalls and monastery ruins nearby. Night 3, the nice place.'}],
+    route:[[47.9184,106.9177],[47.28,104.0],[47.19,102.82],[46.79,101.96]]},
+   kg:{pts:[{n:'Bishkek',ll:[42.8746,74.5698],d:'Night 1. Dinner at a restaurant or private room, a few tables and lots of food.'},
+     {n:'Canyons',ll:[42.25,75.7],d:'A stop at the canyons along the way. Exact spot TBC, so this pin is approximate.'},
+     {n:'Song-Kul',ll:[41.8,75.12],d:'Night 3. A high mountain lake at about 3,000 m, with yurts, horses, campfires and stars.'}],
+    route:[[42.8746,74.5698],[42.84,75.3],[42.5,75.9],[42.22,75.77],[41.95,75.3],[41.8,75.12]]}};
+  var stops=document.getElementById('stops'),cur='mn';
+  var map=L.map('map',{scrollWheelZoom:false});
+  var th=window.matchMedia('(prefers-color-scheme: light)').matches?'light_all':'dark_all';
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/'+th+'/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+  var grp=L.layerGroup().addTo(map);
+  function render(k,i,fit){
+    cur=k;var D=DATA[k];grp.clearLayers();
+    var line=L.polyline(D.route,{color:'#f2c14e',weight:3,dashArray:'2 9',lineCap:'round'}).addTo(grp);
     D.pts.forEach(function(p,j){
-      s+='<g class="pin'+(j===i?' on':'')+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="8"/><text x="'+(p.x+14)+'" y="'+(p.y+4)+'">'+p.n+'</text></g>';
+      L.marker(p.ll,{icon:L.divIcon({className:'',html:'<span class="mk'+(j===i?' on':'')+'"></span>',iconSize:[20,20],iconAnchor:[10,10]}),keyboard:false})
+        .bindTooltip(p.n,{permanent:true,direction:'right',offset:[12,0],className:'tt'}).on('click',function(){render(k,j)}).addTo(grp);
     });
-    map.innerHTML=s;
+    if(fit)map.fitBounds(line.getBounds(),{padding:[50,50]});else map.panTo(D.pts[i].ll);
     stops.innerHTML='';
-    D.pts.forEach(function(p,j){
-      var b=document.createElement('button');b.className='stop';b.setAttribute('aria-pressed',j===i);
-      b.innerHTML='<b>'+p.n+'</b><span>'+p.d+'</span>';
-      b.onclick=function(){render(k,j)};stops.appendChild(b);
-    });
+    D.pts.forEach(function(p,j){var b=document.createElement('button');b.className='stop';b.setAttribute('aria-pressed',j===i);b.innerHTML='<b>'+p.n+'</b><span>'+p.d+'</span>';b.onclick=function(){render(k,j)};stops.appendChild(b)});
   }
-  document.querySelectorAll('.tab').forEach(function(t){
-    t.onclick=function(){
-      cur=t.dataset.k;
-      document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});
-      render(cur,0);
-    };
-  });
-  render('mn',0);
+  document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});render(t.dataset.k,0,true)}});
+  render('mn',0,true);
 })();
 </script>
 </body>
