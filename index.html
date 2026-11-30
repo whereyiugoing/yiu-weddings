@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You are invited — Yiu’s 2 wedding ceremonies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1130; --bg2:#161b45; --ink:#f4efe2; --muted:#b4b8d8; --red:#e8402f; --gold:#f2c14e; --line:rgba(244,239,226,.18);
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif; --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e9ecff;--bg2:#dde2fb;--ink:#14183a;--muted:#4a5080;--red:#c9301f;--gold:#9a6b00;--line:rgba(20,24,58,.2);color-scheme:light}}
+:root[data-theme="light"]{--bg:#e9ecff;--bg2:#dde2fb;--ink:#14183a;--muted:#4a5080;--red:#c9301f;--gold:#9a6b00;--line:rgba(20,24,58,.2);color-scheme:light}
+:root[data-theme="dark"]{--bg:#0d1130;--bg2:#161b45;--ink:#f4efe2;--muted:#b4b8d8;--red:#e8402f;--gold:#f2c14e;--line:rgba(244,239,226,.18);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(1.5px 1.5px at 12% 18%,var(--ink) 50%,transparent 51%),
+  radial-gradient(1px 1px at 28% 62%,var(--ink) 50%,transparent 51%),
+  radial-gradient(2px 2px at 47% 30%,var(--gold) 50%,transparent 51%),
+  radial-gradient(1px 1px at 63% 78%,var(--ink) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 81% 22%,var(--ink) 50%,transparent 51%),
+  radial-gradient(1px 1px at 92% 55%,var(--ink) 50%,transparent 51%),
+  radial-gradient(1px 1px at 7% 86%,var(--ink) 50%,transparent 51%);
+ background-size:420px 420px;opacity:.55;will-change:transform}
+main{position:relative;z-index:1}
+/* hero */
+.hero{height:320vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;text-align:center;padding:0 5vw}
+.stage>*{grid-area:1/1}
+.invited{font-family:var(--display);font-weight:900;line-height:.82;font-size:clamp(5rem,26vw,22rem);margin:0;letter-spacing:-.01em;text-transform:uppercase;will-change:transform,opacity}
+.invited span{display:block}
+.invited span:nth-child(2){color:var(--red)}
+.reveal{opacity:0;will-change:transform,opacity}
+.reveal .to{font-family:var(--body);font-size:clamp(1.1rem,3vw,1.6rem);color:var(--muted);margin:0 0 .5rem}
+.reveal h1{font-family:var(--display);font-weight:900;line-height:.88;font-size:clamp(3.2rem,14vw,10rem);margin:0;text-transform:uppercase}
+.reveal h1 em{font-style:normal;color:var(--gold)}
+.xi{font-family:var(--display);font-size:clamp(5rem,18vw,11rem);color:var(--red);line-height:1;margin:0 0 .3rem;display:inline-block}
+.cue{position:absolute;bottom:max(1.5rem,env(safe-area-inset-bottom,0px));left:0;right:0;color:var(--muted);font-size:.95rem;transition:opacity .3s}
+.cue::after{content:"";display:block;width:1px;height:34px;margin:.5rem auto 0;background:var(--muted);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (prefers-reduced-motion:reduce){
+ .hero{height:auto}.stage{position:static;height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:3rem;padding-block:4rem}
+ .reveal{opacity:1!important;transform:none!important}.invited{transform:none!important;opacity:1!important}.cue::after{animation:none}html{scroll-behavior:auto}}
+/* sections */
+section.s{max-width:1040px;margin:0 auto;padding:clamp(3rem,8vw,6rem) 6vw}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,4.2rem);line-height:.95;margin:0 0 1.2rem;text-transform:uppercase}
+.why p{max-width:62ch;margin:0 0 1.1rem}
+.why p.big{font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.4}
+.note{border-left:3px solid var(--gold);padding:.2rem 0 .2rem 1.1rem;margin:2rem 0;max-width:62ch}
+.note p{margin:.3rem 0}
+.tabs{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.tab{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:.55rem 1.2rem;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.tab:focus-visible,.stop:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.story{display:grid;grid-template-columns:1.25fr 1fr;gap:1.6rem;align-items:start}
+@media (max-width:760px){.story{grid-template-columns:1fr}}
+.mapwrap{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:.6rem}
+svg{display:block;width:100%;height:auto}
+.land{fill:none;stroke:var(--line);stroke-width:1.2}
+.route{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-dasharray:3 7;stroke-linecap:round}
+.pin circle{fill:var(--bg2);stroke:var(--ink);stroke-width:2.5;transition:all .2s}
+.pin.on circle{fill:var(--red);stroke:var(--gold);r:11}
+.pin text{fill:var(--ink);font:600 12px var(--body)}
+.lake{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.lbl{fill:var(--muted);font:italic 11px var(--body)}
+.stops{display:flex;flex-direction:column;gap:.5rem}
+.stop{font:inherit;text-align:left;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;cursor:pointer;min-height:44px}
+.stop b{display:block}
+.stop span{color:var(--muted);font-size:.93rem}
+.stop[aria-pressed="true"]{border-color:var(--gold);background:var(--bg2)}
+.small{font-size:.88rem;color:var(--muted);margin:.6rem .2rem 0}
+/* itinerary */
+.trips{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+@media (max-width:760px){.trips{grid-template-columns:1fr}}
+.trip h3{font-family:var(--display);font-size:2rem;margin:0;text-transform:uppercase}
+.when{color:var(--gold);font-weight:600;margin:.1rem 0 1rem}
+.day{padding:.9rem 0;border-top:1px solid var(--line)}
+.day h4{margin:0 0 .2rem;font-size:1.05rem}
+.day p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:.82rem;font-weight:600;color:var(--bg);background:var(--gold);border-radius:6px;padding:.05rem .5rem;margin-left:.4rem;vertical-align:1px}
+.ext{margin-top:1.2rem;color:var(--muted)}
+.cta{text-align:center;padding-bottom:7rem}
+.btn{display:inline-block;font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,6vw,2.8rem);text-transform:uppercase;text-decoration:none;color:#fff;background:var(--red);padding:.7rem 2.2rem;border-radius:999px;margin-top:1rem}
+.btn:hover{filter:brightness(1.1)}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 6vw 3rem}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main>
+<header class="hero" id="hero">
+ <div class="stage" id="stage">
+  <h1 class="invited" id="invited" style="font-size:inherit"><span>You are</span><span>invited</span></h1>
+  <div class="reveal" id="reveal">
+   <p class="xi" aria-hidden="true">囍</p>
+   <p class="to">to</p>
+   <h2 style="font-family:var(--display);font-weight:900;line-height:.88;font-size:clamp(3.2rem,14vw,10rem);margin:0">Yiu’s <em style="font-style:normal;color:var(--gold)">2</em> wedding ceremonies</h2>
+  </div>
+  <div class="cue" id="cue">scroll</div>
+ </div>
+</header>
+
+<section class="s why" id="why">
+ <h2>How this happened</h2>
+ <p class="big">It started as a joke. Then the more I thought about it, the more it became real.</p>
+ <p>My friends have always been the constant in my life, and have helped me in more ways than one. So I’m throwing two weddings, one in Mongolia and one in Kyrgyzstan, to celebrate my love for you. There’s no spouse involved, just you, a campfire, and a very big sky.</p>
+ <div class="note">
+  <p><b>Real talk on money.</b> I’m on a budget, so I can only cover some things: the first night’s dinner, some accommodation, and some meals. If I had the money I’d pay for everyone’s flights and cover it all.</p>
+  <p><b>No ang baos, please.</b> Your friendship is already a gift to me. And if you come, I’ll <i>[finish this sentence, Yiu!]</i></p>
+ </div>
+</section>
+
+<section class="s" id="maps">
+ <h2>Where</h2>
+ <div class="tabs" role="tablist" aria-label="Choose a ceremony">
+  <button class="tab" role="tab" id="t-mn" aria-selected="true" data-k="mn">Mongolia · June</button>
+  <button class="tab" role="tab" id="t-kg" aria-selected="false" data-k="kg">Kyrgyzstan · August</button>
+ </div>
+ <div class="story">
+  <div class="mapwrap">
+   <svg id="map" viewBox="0 0 400 270" role="img" aria-label="Simplified, not-to-scale map of the route"></svg>
+  </div>
+  <div class="stops" id="stops"></div>
+ </div>
+ <p class="small">Maps are simplified sketches, not to scale.</p>
+</section>
+
+<section class="s" id="plan">
+ <h2>The plan</h2>
+ <div class="trips">
+  <div class="trip">
+   <h3>Ceremony 1: Mongolia</h3>
+   <p class="when">June 2027 · exact dates TBC · 3 days, 2 nights</p>
+   <div class="day"><h4>Day 1: Ulaanbaatar to camp <span class="tag">dinner on me</span></h4><p>Meet in UB, drive about 2 hours to a ger camp in the steppe. Settle in, then a big welcome dinner and the first campfire.</p></div>
+   <div class="day"><h4>Day 2: Steppe day</h4><p>Horses, walks, local food, beers, and a long evening round the fire under the stars.</p></div>
+   <div class="day"><h4>Day 3: Slow morning</h4><p>Breakfast, group photos, and a drive back to UB in the afternoon.</p></div>
+   <p class="ext">Location still being decided: a green valley camp or desert dunes. Extension possible for anyone who wants to stay on.</p>
+  </div>
+  <div class="trip">
+   <h3>Ceremony 2: Kyrgyzstan</h3>
+   <p class="when">Early August 2027 · exact dates TBC · 3 days, 2 nights</p>
+   <div class="day"><h4>Day 1: Bishkek <span class="tag">dinner on me</span></h4><p>A small gathering with a long table and lots of food, then a short drive to Kochkor to acclimatize.</p></div>
+   <div class="day"><h4>Day 2: Kochkor to Song-Kul</h4><p>Drive up into the mountains to the lake. Yurt stay, local food, beers, campfire, and stars.</p></div>
+   <div class="day"><h4>Day 3: Sunrise at the lake</h4><p>Slow morning by the water, then the drive back to Bishkek.</p></div>
+   <p class="ext">Extension possible: more days at Song-Kul or around Issyk-Kul.</p>
+  </div>
+ </div>
+</section>
+
+<section class="s cta" id="rsvp">
+ <h2>Will you come?</h2>
+ <p>One short form, takes a minute. Tell me which ceremony (or both) and when you’re landing, and I’ll sort the rest.</p>
+ <a class="btn" id="rsvpBtn" href="https://tally.so/r/peOgjV" target="_blank" rel="noopener">RSVP</a>
+</section>
+<footer>With love, Yiu 囍</footer>
+</main>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero=document.getElementById('hero'),inv=document.getElementById('invited'),rev=document.getElementById('reveal'),sky=document.getElementById('sky'),cue=document.getElementById('cue');
+  inv.style.fontSize='';
+  function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+  function tick(){
+    if(reduce)return;
+    var max=hero.offsetHeight-window.innerHeight;
+    var p=clamp(window.scrollY/max,0,1);
+    var a=clamp(p/0.42,0,1);
+    inv.style.transform='scale('+(1+a*1.8)+') translateY('+(-a*18)+'vh)';
+    inv.style.opacity=String(1-clamp((p-0.18)/0.24,0,1));
+    var b=clamp((p-0.45)/0.3,0,1);
+    rev.style.opacity=String(b);
+    rev.style.transform='translateY('+((1-b)*30)+'vh) scale('+(0.9+b*0.1)+')';
+    sky.style.transform='translateY('+(-p*160)+'px)';
+    cue.style.opacity=String(1-clamp(p*8,0,1));
+  }
+  window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
+
+  var DATA={
+   mn:{land:'M20 200 C60 140 90 160 130 120 C170 80 230 70 290 90 C340 105 380 150 370 200 C360 245 200 255 120 245 C60 238 15 235 20 200Z',
+    lake:null,lakeLbl:null,
+    pts:[
+     {n:'Ulaanbaatar',x:210,y:130,d:'Everyone meets here. Fly in, grab a SIM, and we head out together.'},
+     {n:'Terelj',x:310,y:90,d:'Green valleys, granite rocks and horses, about 2 hours away. One option.'},
+     {n:'Mongol Els',x:110,y:170,d:'Sand dunes, camels and a mini-Gobi feel, about 4 hours away. The other option.'}],
+    route:'M210 130 Q270 90 310 90 M210 130 Q150 160 110 170'},
+   kg:{land:'M15 90 C50 40 120 30 190 50 C250 30 330 45 385 85 C395 150 360 220 290 245 C200 260 90 240 40 200 C10 170 5 120 15 90Z',
+    lake:'M290 70 C320 55 370 65 380 85 C370 105 320 112 292 98 C282 90 282 78 290 70Z',lakeLbl:[300,128,'Issyk-Kul'],
+    pts:[
+     {n:'Bishkek',x:70,y:70,d:'Day 1. Dinner at a restaurant or private room, a few tables and lots of food.'},
+     {n:'Kochkor',x:225,y:130,d:'About 3.5 hours from Bishkek, at roughly 1,800 m. A night here helps us adjust to the altitude.'},
+     {n:'Song-Kul',x:195,y:200,d:'A high mountain lake at about 3,000 m, with yurts, horses, campfires and stars.'}],
+    route:'M70 70 Q160 60 225 130 Q195 170 195 200'}
+  };
+  var cur='mn',map=document.getElementById('map'),stops=document.getElementById('stops');
+  function render(k,i){
+    var D=DATA[k],s='<path class="land" d="'+D.land+'"/>';
+    if(D.lake)s+='<path class="lake" d="'+D.lake+'"/><text class="lbl" x="'+D.lakeLbl[0]+'" y="'+D.lakeLbl[1]+'">'+D.lakeLbl[2]+'</text>';
+    s+='<path class="route" d="'+D.route+'"/>';
+    D.pts.forEach(function(p,j){
+      s+='<g class="pin'+(j===i?' on':'')+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="8"/><text x="'+(p.x+14)+'" y="'+(p.y+4)+'">'+p.n+'</text></g>';
+    });
+    map.innerHTML=s;
+    stops.innerHTML='';
+    D.pts.forEach(function(p,j){
+      var b=document.createElement('button');b.className='stop';b.setAttribute('aria-pressed',j===i);
+      b.innerHTML='<b>'+p.n+'</b><span>'+p.d+'</span>';
+      b.onclick=function(){render(k,j)};stops.appendChild(b);
+    });
+  }
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.onclick=function(){
+      cur=t.dataset.k;
+      document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+      render(cur,0);
+    };
+  });
+  render('mn',0);
+})();
+</script>
+</body>
+</html>
