@@ -101,6 +101,57 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 6vw 3rem}
 .mk.on{background:var(--red);border-color:var(--gold);transform:scale(1.25)}
 .leaflet-tooltip.tt{background:var(--bg2);color:var(--ink);border:1px solid var(--line);font:600 12px var(--body);box-shadow:none}
 .leaflet-tooltip-right.tt::before{border-right-color:var(--line)}
+
+/* v5 */
+:root{--depth:0 2px 0 rgba(232,64,47,.6),0 5px 0 rgba(232,64,47,.28),0 12px 26px rgba(0,0,0,.55)}
+@media (prefers-color-scheme:light){:root{--depth:0 2px 0 rgba(201,48,31,.35),0 6px 14px rgba(20,24,58,.28)}}
+h1,h2,.what,.xi{text-shadow:var(--depth)}
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 8-7.5 2.2L10.5 21z' fill='%23f4efe2' stroke='%230d1130' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto}
+a,button,.tab,.stop,.pull{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%230d1130' stroke-width='6'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f2c14e' stroke-width='3'/%3E%3C/svg%3E") 16 16,pointer}
+@media (prefers-color-scheme:light){html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 8-7.5 2.2L10.5 21z' fill='%2314183a' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto}a,button,.tab,.stop,.pull{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffffff' stroke-width='6'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c9301f' stroke-width='3'/%3E%3C/svg%3E") 16 16,pointer}}
+html.locked,html.lock2{overflow:hidden}
+.c{opacity:0}.c.on{opacity:1}
+.c.cr{position:relative}
+.c.cr::after{content:"";position:absolute;right:-.07em;top:.12em;width:.07em;height:.78em;background:var(--gold)}
+.wipe{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;--w:86%}
+.lay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 6vw}
+.lay.top{clip-path:inset(0 calc(100% - var(--w)) 0 0)}
+.lay.under{clip-path:inset(0 0 0 var(--w))}
+.q{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,10vw,6.5rem);line-height:.92;margin:0 0 1.2rem}
+.q b{color:var(--red)}
+.lay .lead{max-width:30ch;margin:0 auto}
+.pull{position:absolute;top:0;bottom:0;left:var(--w);width:64px;transform:translateX(-50%);background:none;border:0;padding:0;touch-action:none;z-index:3}
+.pull::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.pull span{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--gold);color:var(--bg);font:700 .9rem var(--body);display:grid;place-items:center;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-16px)}}
+.pull:focus-visible span{outline:3px solid var(--ink);outline-offset:3px}
+section.s.cta{max-width:none;position:relative;min-height:100vh;min-height:100svh;padding:5rem 6vw;text-align:center;overflow:hidden}
+.cta .btn{position:absolute;margin:0;left:0;top:0;transition:left .45s cubic-bezier(.3,1.4,.5,1),top .45s cubic-bezier(.3,1.4,.5,1)}
+.msg{color:var(--muted);min-height:1.7em;margin:0}
+.wave .w{display:inline-block;white-space:nowrap}
+.wave .w span{display:inline-block;animation:wv 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.14s)}
+@keyframes wv{0%,100%{transform:translateY(0)}50%{transform:translateY(-.18em)}}
+.music{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:max(1rem,env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;min-height:44px;font:600 .9rem var(--body);color:var(--ink);background:var(--bg2);border:1.5px solid var(--line);border-radius:999px;padding:.4rem 1rem}
+.music[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.pull span,.wave .w span{animation:none}.cta .btn{transition:none}}
+
+/* v6 */
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3L28 14L17.5 17.5L13 28Z' fill='%23f4efe2' stroke='%230d1130' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='10.8' cy='13' r='1.3' fill='%230d1130'/%3E%3Ccircle cx='15' cy='14.6' r='1.3' fill='%230d1130'/%3E%3Cpath d='M10.6 17.2Q13 19.6 16 17.6' fill='none' stroke='%230d1130' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 4 3,auto}
+a,button,.tab,.stop,.pull{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f2c14e' stroke='%230d1130' stroke-width='2'/%3E%3Ccircle cx='12.5' cy='13.5' r='1.6' fill='%230d1130'/%3E%3Ccircle cx='19.5' cy='13.5' r='1.6' fill='%230d1130'/%3E%3Cpath d='M11.5 18Q16 23 20.5 18' fill='none' stroke='%230d1130' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 16 16,pointer}
+@media (prefers-color-scheme:light){html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3L28 14L17.5 17.5L13 28Z' fill='%2314183a' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='10.8' cy='13' r='1.3' fill='%23f4efe2'/%3E%3Ccircle cx='15' cy='14.6' r='1.3' fill='%23f4efe2'/%3E%3Cpath d='M10.6 17.2Q13 19.6 16 17.6' fill='none' stroke='%23f4efe2' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 4 3,auto}a,button,.tab,.stop,.pull{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23c9301f' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='12.5' cy='13.5' r='1.6' fill='%23ffffff'/%3E%3Ccircle cx='19.5' cy='13.5' r='1.6' fill='%23ffffff'/%3E%3Cpath d='M11.5 18Q16 23 20.5 18' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 16 16,pointer}}
+.burst{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999}
+.burst i{position:absolute;left:0;top:0;width:3px;height:11px;margin:-5px 0 0 -1.5px;border-radius:2px;background:#f5b700;box-shadow:0 0 0 1px rgba(20,24,58,.2);transform:rotate(var(--a)) translateY(-9px);animation:sp .5s ease-out forwards}
+@keyframes sp{to{transform:rotate(var(--a)) translateY(-28px);opacity:0;height:4px}}
+.kick2{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,4vw,2rem);line-height:1;color:var(--gold);margin:0 0 1.4rem;text-shadow:var(--depth)}
+.kick2 .xs{color:var(--red);margin-right:.35em}
+.lay .lead{opacity:0;transition:opacity 1.1s ease}
+.lay .lead.show{opacity:1}
+html.anim .trip>*{opacity:0}
+.trip.in>*{animation:pop .85s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:calc(var(--d,0s) + var(--i,0)*.14s)}
+@keyframes pop{0%{opacity:0;transform:translateY(46px) scale(.96)}100%{opacity:1;transform:none}}
+.cta .btn{animation:fl 9s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translate(0,0) rotate(-2deg)}25%{transform:translate(42px,-26px) rotate(2deg)}50%{transform:translate(-32px,-42px) rotate(-1deg)}75%{transform:translate(-46px,20px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.cta .btn{animation:none}.lay .lead{transition:none}.trip>*{opacity:1!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -108,26 +159,32 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 6vw 3rem}
 <main>
 <header class="hero" id="hero"><div class="stage"><div class="zoomwrap"><h1 class="invited" id="invited"><span>You are</span><span>invited</span></h1></div></div></header>
 <div class="pg" id="pg2"><p class="what" id="what"></p></div>
-<div class="pg" id="pg3"><div>
- <p class="xi jw" style="--i:0" aria-hidden="true">囍</p><br>
- <span class="kick jw" style="--i:1">to</span>
- <h2 class="ttl"><span class="jw" style="--i:2">Yiu’s</span> <span class="jw g" style="--i:3">2</span> <span class="jw" style="--i:4">wedding</span> <span class="jw" style="--i:5">ceremonies</span></h2>
-</div></div>
+<div class="wipe" id="pg3">
+ <div class="lay top"><div>
+  <p class="xi jw" style="--i:0" aria-hidden="true">囍</p><br>
+  <span class="kick jw" style="--i:1">to</span>
+  <h2 class="ttl"><span class="jw" style="--i:2">Yiu’s</span> <span class="jw g" style="--i:3">2</span> <span class="jw" style="--i:4">wedding</span> <span class="jw" style="--i:5">ceremonies</span></h2>
+ </div></div>
+ <div class="lay under"><div>
+  <p class="kick2"><span class="xs" aria-hidden="true">囍</span>Yiu’s 2 wedding ceremonies</p>
+  <h2 class="q">are you <b>actually</b> getting married?</h2>
+  <p class="lead">well, no. not exactly. But it’s about high time I do, dontcha think?</p>
+ </div></div>
+ <button class="pull" id="pull" type="button" aria-label="Pull the line to reveal the next page"><span>pull</span></button>
+</div>
 
 <section class="s why" id="why">
- <h2>are you <b>actually</b> getting married?</h2>
- <p class="lead">well, no. not exactly. But it’s about high time I do, dontcha think?</p>
  <p>Instagram feeds are filled with people my age getting engaged and married, and for the longest of times I envisioned that if I had a wedding, it’ll be a fantastic get-together with my loved ones (you, my deerest fronds) and everyone will be havin’ a great time.</p>
  <p>The more I thought about it, the more it came to be a reality and I decided to manifest it (in my head, unless you come).</p>
  <p>My friends have always been the constant in my life, and have helped me in more ways than one. It’s about time I give back. So I’m throwing TWOOO weddings, one in Mongolia and one in Kyrgyzstan, to celebrate my immense love for yall. There’s no spouses involved (well, I guess I am marrying everyone that comes and we can all walk down the aisle together), just you (and us), a campfire, and a very big sky.</p>
  <p class="tldr"><b>TLDR:</b> If people can celebrate the love between a couple, why can’t I celebrate the love I have with my friends?</p>
  <h2>What is covered?</h2>
  <p>Sorry my pals, I’m broker than ever <small>(i wish i was a broker and therefore had money) (not really) (and I will most probably still will be broke asf for the next 5 years at this rate)</small>, but I promise to cover some things like the first night’s dinner, some accomms &amp; meals.</p>
- <p>This unfortunately means that you’ll have to pay for some accoms, activities, transport, also your own insurance!! (I am not responsible for anyone’s downfall except that of my own). But I will plan and organize everything so you're for the most part stress-free (unless I fk up then oopsies). If I had the money I’d just pay for a tour and cover everything incl. y'alls flights lol frfr</p>
+ <p>This unfortunately means that you’ll have to pay for some accoms, activities, transport, also your own insurance!! (I am not responsible for anyone’s downfall except that of my own). But I will plan and organize everything so you’re for the most part stress-free (unless I fk up then oopsies). If I had the money I’d just pay for a tour and cover everything incl. y’alls flights lol frfr</p>
  <p>No ang baos, tolong. Your friendship is alr the best gift to me (#ha gay) <small>(sorry @ my wonderful actual gay friends ykwim)</small>, and your presence there will be like my wet dream come true.</p>
  <h2>What to expect</h2>
  <p>The vibes will be self-driving through remote-ish, yurts, rolling grassy hills, campfire, beers, starry night skies, horses, horsemeat...hopefully no diarrhea. <em>(Astro folks with your binos and telescopes pls bring, we will be forever grateful.)</em></p>
- <p>Basically a good time with the best possible company from all over (hopefully, depending on who turns up. also disclaimer: 88% of my friends are a bit funky, y'all might end up hating each other at the end of it idk). Tbh we could all be in a room staring at a blank wall and it’ll somehow still be a bloody good time (i think). </p>
+ <p>Basically a good time with the best possible company from all over (hopefully, depending on who turns up. also disclaimer: 88% of my friends are a bit funky, y’all might end up hating each other at the end of it idk). Tbh we could all be in a room staring at a blank wall and it’ll somehow still be a bloody good time (i think).</p>
  <p>umm but also ☝️🤓 don’t expect anything because weather might be fked or things might crop up, but I shell try to make everyone’s experience memorable (whether in a good or bad way we will see ah, type 2 fun or wtv ah, as they say).</p>
 </section>
 
@@ -169,10 +226,13 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 6vw 3rem}
 </section>
 
 <section class="s cta" id="rsvp">
- <h2>Have I convinced you enough?</h2>
- <a class="btn" href="https://tally.so/r/peOgjV" target="_blank" rel="noopener">RSVP</a>
+ <h2 class="wave" id="wave">Have I convinced you enough?</h2>
+ <p class="msg" id="ctaMsg" aria-live="polite"></p>
+ <a class="btn" id="rsvpBtn" href="https://tally.so/r/peOgjV" target="_blank" rel="noopener">RSVP</a>
 </section>
 <footer>With love, Yiu 囍</footer>
+<audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
+<button class="music" id="music" type="button" aria-pressed="false" hidden>♪ music off</button>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -200,6 +260,60 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 6vw 3rem}
     new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){typeIt();o.disconnect()}})},{threshold:.6}).observe(document.getElementById('pg2'));
     new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){pg3.classList.add('in');o.disconnect()}})},{threshold:.6}).observe(pg3);
   }
+
+  
+  /* headings: typewriter */
+  var heads=[].slice.call(document.querySelectorAll('.why h2,#maps h2,#plan h2,.q')),canType=!reduce&&('IntersectionObserver' in window);
+  function prep(el){el.setAttribute('aria-label',el.textContent);var cs=[];(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){var sp=document.createElement('span');sp.className='c';sp.setAttribute('aria-hidden','true');sp.textContent=ch;f.appendChild(sp);cs.push(sp)});n.replaceChild(f,c)}else if(c.nodeType===1)walk(c)})})(el);el._cs=cs}
+  function typeEl(el,cb){if(!el._cs||el._done)return;el._done=true;var cs=el._cs,i=0,prev=null;(function s(){if(prev)prev.classList.remove('cr');if(i>=cs.length)return;prev=cs[i];prev.classList.add('on');prev.classList.add('cr');i++;if(i<cs.length)setTimeout(s,60);else setTimeout(function(){prev.classList.remove('cr');if(cb)setTimeout(cb,350)},700)})()}
+    if(canType){
+    heads.forEach(prep);
+    var hio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeEl(e.target);hio.unobserve(e.target)}})},{threshold:.6});
+    heads.forEach(function(h){if(!h.classList.contains('q'))hio.observe(h)});
+  }
+  if(canType){root.classList.add('anim');[].slice.call(document.querySelectorAll('.trip')).forEach(function(t,ti){t.style.setProperty('--d',(ti*0.9)+'s');[].slice.call(t.children).forEach(function(c,i){c.style.setProperty('--i',i)});new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){t.classList.add('in');o.disconnect()}})},{threshold:.15}).observe(t)})}
+  /* wipe reveal */
+  var wipe=document.getElementById('pg3'),pull=document.getElementById('pull'),W0=86,w=W0,revealed=false,drag=false;
+  function setW(v){w=v;wipe.style.setProperty('--w',v+'%')}
+  function anim(to,cb){var from=w,t0=null;function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);setW(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else if(cb)cb()}requestAnimationFrame(f)}
+  function finish(){anim(0,function(){revealed=true;pull.hidden=true;root.classList.remove('lock2');var q=wipe.querySelector('.q'),ld=wipe.querySelector('.lead');if(canType)typeEl(q,function(){ld.classList.add('show')});else ld.classList.add('show')})}
+  pull.addEventListener('pointerdown',function(e){if(revealed)return;drag=true;try{pull.setPointerCapture(e.pointerId)}catch(x){}});
+  pull.addEventListener('pointermove',function(e){if(!drag)return;var r=wipe.getBoundingClientRect();setW(clamp((e.clientX-r.left)/r.width*100,0,100))});
+  function drop(){if(!drag)return;drag=false;if(w<55)finish();else anim(W0)}
+  pull.addEventListener('pointerup',drop);pull.addEventListener('pointercancel',drop);
+  pull.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowLeft'){e.preventDefault();finish()}});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!revealed){wipe.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){if(!revealed)root.classList.add('lock2')},500)}})},{threshold:.9}).observe(wipe);
+  }
+  /* wavy heading */
+  var wv=document.getElementById('wave'),wt=wv.textContent,wi=0;
+  wv.setAttribute('aria-label',wt);
+  wv.innerHTML=wt.split(' ').map(function(word){return '<span class="w" aria-hidden="true">'+word.split('').map(function(ch){return '<span style="--i:'+(wi++)+'">'+ch+'</span>'}).join('')+'</span>'}).join(' ');
+  /* RSVP game */
+  var cta=document.getElementById('rsvp'),btn=document.getElementById('rsvpBtn'),msg=document.getElementById('ctaMsg'),hits=0,dodges=0,lx=0,ly=0;
+  var DODGE=['nope.','too slow.','you’ll have to try harder','last one, I promise'];
+  function bnds(){var r=cta.getBoundingClientRect(),h=wv.offsetTop+wv.offsetHeight+msg.offsetHeight+30;return{w:r.width,h:r.height,top:h}}
+  function place(x,y){btn.style.left=x+'px';btn.style.top=y+'px';lx=x;ly=y}
+  function home(){var B=bnds();place((B.w-btn.offsetWidth)/2,B.top+30)}
+  function jump(av){var B=bnds(),bw=btn.offsetWidth,bh=btn.offsetHeight,x,y,k=0;do{x=55+Math.random()*Math.max(1,B.w-bw-110);y=B.top+Math.random()*Math.max(1,B.h-B.top-bh-80);k++}while(k<40&&(Math.hypot(x-lx,y-ly)<160||(av&&Math.hypot(x+bw/2-av.x,y+bh/2-av.y)<170)));place(x,y)}
+  home();window.addEventListener('load',function(){if(!hits&&!dodges)home()});
+  window.addEventListener('resize',function(){var B=bnds();place(clamp(lx,0,Math.max(0,B.w-btn.offsetWidth)),clamp(ly,B.top,Math.max(B.top,B.h-btn.offsetHeight)))});
+  btn.addEventListener('click',function(e){
+    if(hits<2){e.preventDefault();hits++;msg.textContent=hits===1?'ha, missed. again?':'one more. I believe in you';jump()}
+    else msg.textContent='yay! see you there 囍';
+  });
+  /* tap sparks */
+  window.addEventListener('pointerdown',function(e){
+    if(reduce)return;var b=document.createElement('div');b.className='burst';b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';
+    for(var k=0;k<8;k++){var l=document.createElement('i');l.style.setProperty('--a',(k*45+Math.random()*14)+'deg');b.appendChild(l)}
+    document.body.appendChild(b);setTimeout(function(){b.remove()},560);
+  },{passive:true});
+  /* music (only shows if music.mp3 exists) */
+  var bgm=document.getElementById('bgm'),mb=document.getElementById('music');
+  function mlabel(){var on=!bgm.paused;mb.setAttribute('aria-pressed',on);mb.textContent=on?'♪ music on':'♪ music off'}
+  bgm.addEventListener('loadedmetadata',function(){mb.hidden=false});
+  bgm.addEventListener('error',function(){mb.hidden=true});
+  mb.addEventListener('click',function(){if(bgm.paused){var p=bgm.play();if(p&&p.catch)p.catch(function(){})}else bgm.pause();setTimeout(mlabel,60)});
 
   var DATA={
    mn:{pts:[{n:'Ulaanbaatar',ll:[47.9184,106.9177],d:'Everyone meets here for night 1. Fly in, grab a SIM, and we collect the cars next morning.'},
